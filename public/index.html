@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevTask Tracker | El Monolito</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🛠️ DevTask Tracker</h1>
+    </header>
+
+    <main>
+        <section id="form-section">
+            <form id="task-form">
+                <input type="text" id="titulo" placeholder="Título de la tarea" required>
+                <textarea id="descripcion" placeholder="Descripción técnica"></textarea>
+                <select id="tecnologia" required>
+                    <option value="">Selecciona Tecnología</option>
+                    <option value="Java">Java</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="Python">Python</option>
+                </select>
+                <button type="submit">Guardar Tarea</button>
+            </form>
+        </section>
+
+        <section id="tasks-container">
+            <h2>Tareas Pendientes</h2>
+            <div id="tasks-list"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
