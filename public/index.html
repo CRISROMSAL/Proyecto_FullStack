@@ -12,29 +12,39 @@
     </header>
 
     <main>
-        <section id="form-section">
+        <section id="form-section" aria-labelledby="form-title">
+            <h2 id="form-title" class="sr-only">Nueva Tarea</h2>
             <form id="task-form">
+                <label for="titulo" class="sr-only">Título</label>
                 <input type="text" id="titulo" placeholder="Título de la tarea" required>
+                
+                <label for="descripcion" class="sr-only">Descripción</label>
                 <textarea id="descripcion" placeholder="Descripción técnica"></textarea>
+                
+                <label for="tecnologia" class="sr-only">Tecnología</label>
                 <select id="tecnologia" required>
                     <option value="">Selecciona Tecnología</option>
                     <option value="Java">Java</option>
                     <option value="JavaScript">JavaScript</option>
                     <option value="Python">Python</option>
+                    <option value="Node.js">Node.js</option>
                 </select>
-                <button type="submit">Guardar Tarea</button>
+                
+                <button type="submit" id="btn-save">Guardar Tarea</button>
             </form>
         </section>
 
-        <section id="tasks-container">
-            <h2>Tareas Activas</h2>
-            <div id="tasks-list"></div>
+        <section id="tasks-container" aria-labelledby="active-title">
+            <h2 id="active-title">🚀 Tareas en Curso</h2>
+            <div id="tasks-list">
+                </div>
         </section>
 
-        <section id="backlog-section">
-            <h2>📚 Histórico (Backlog)</h2>
-            <p><small>Resultado documental de tareas archivadas</small></p>
-            <div id="backlog-list"></div>
+        <section id="backlog-section" aria-labelledby="backlog-title">
+            <h2 id="backlog-title">📚 Histórico Documental</h2>
+            <p class="subtitle">Registro permanente de tareas procesadas</p>
+            <div id="backlog-list">
+                </div>
         </section>
     </main>
 
