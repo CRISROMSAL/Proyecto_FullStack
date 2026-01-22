@@ -3,6 +3,8 @@
     --dark: #1e293b;
     --light: #f8fafc;
     --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
 }
 
 body {
@@ -19,19 +21,20 @@ header {
     background: var(--dark);
     color: white;
     width: 100%;
-    padding: 1rem 0;
+    padding: 1.5rem 0;
     text-align: center;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
 }
 
-#form-section {
+#form-section, #tasks-section, #backlog-section {
     background: white;
     padding: 2rem;
     border-radius: 8px;
     box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
-    margin: 2rem 0;
+    margin-bottom: 2rem;
     width: 90%;
-    max-width: 500px;
+    max-width: 600px;
 }
 
 form {
@@ -47,30 +50,74 @@ input, textarea, select {
     font-size: 1rem;
 }
 
+/* Tarjetas de Tareas Activas */
+.task-card {
+    background: white;
+    border-left: 5px solid var(--primary);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column; /* Cambiado para mejor organización */
+    gap: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Feedback Visual: Tarea Completada (Booleano) */
+.task-done {
+    background-color: #f0fdf4; /* Verde muy suave */
+    border-left: 5px solid var(--success);
+    opacity: 0.9;
+}
+
+.task-done h3 {
+    text-decoration: line-through;
+    color: #166534;
+}
+
+/* Contenedor de botones dentro de la tarjeta */
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Botones */
 button {
     background: var(--primary);
     color: white;
-    padding: 0.8rem;
+    padding: 0.6rem 1rem;
     border: none;
     border-radius: 4px;
     cursor: pointer;
     font-weight: bold;
-    transition: background 0.3s;
+    transition: all 0.3s;
 }
 
 button:hover {
-    background: #1d4ed8;
+    filter: brightness(1.1);
 }
 
-/* Estilo para las tarjetas de tareas (RA1.c) */
-.task-card {
-    background: white;
-    border-left: 5px solid var(--primary);
-    padding: 1rem;
-    margin-bottom: 1rem;
+.btn-archive {
+    background: var(--warning);
+}
+
+/* Sección de Histórico (Punto 3) */
+#backlog-section {
+    background: #e2e8f0; /* Color grisáceo para diferenciarlo */
+    border: 1px dashed #94a3b8;
+}
+
+.backlog-item {
+    background: rgba(255, 255, 255, 0.5);
+    padding: 0.5rem 1rem;
+    margin-bottom: 0.5rem;
     border-radius: 4px;
+    font-size: 0.9rem;
+    color: #64748b;
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
 }

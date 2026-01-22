@@ -1,25 +1,42 @@
-// Referencias a elementos del DOM
 const taskForm = document.getElementById('task-form');
 const tasksList = document.getElementById('tasks-list');
+const backlogList = document.getElementById('backlog-list');
 
-// 1. Función para obtener y pintar las tareas (RA1.e)
+// 1. Cargar tareas y histórico al iniciar
+document.addEventListener('DOMContentLoaded', () => {
+    fetchTasks();
+    fetchBacklog();
+});
+
+// 2. Función para obtener y visualizar tareas activas (Punto 1)
 async function fetchTasks() {
     try {
-        const response = await fetch('/api/tasks');
-        const tasks = await response.json();
+        const res = await fetch('/api/tasks');
+        const tasks = await res.json();
         
-        // Limpiamos la lista antes de pintar
-        tasksList.innerHTML = '';
-
+        tasksList.innerHTML = ''; // Limpiar lista activa antes de pintar
+        
         tasks.forEach(task => {
             const taskCard = document.createElement('div');
-            taskCard.className = 'task-card';
+            // Si la tarea está completada (true), añade la clase CSS 'task-done'
+            taskCard.className = `task-card ${task.completada ? 'task-done' : ''}`;
+            
             taskCard.innerHTML = `
-                <div>
-                    <strong>${task.titulo}</strong> - <small>${task.tecnologia}</small>
-                    <p>${task.descripcion || ''}</p>
+                <div class="task-info">
+                    <h3>${task.titulo} ${task.completada ? '✅' : '⏳'}</h3>
+                    <p>${task.descripcion}</p>
+                    <small>Tecnología: <strong>${task.tecnologia}</strong></small>
+                    <div class="actions">
+                        <label>
+                            <input type="checkbox" ${task.completada ? 'checked' : ''} 
+                                   onclick="toggleStatus('${task._id}')"> 
+                            Completada
+                        </label>
+                        <button class="btn-archive" onclick="moveToBacklog('${task._id}')">
+                            Archivar en Backlog
+                        </button>
+                    </div>
                 </div>
-                <button onclick="deleteTask('${task._id}')" style="background: #ef4444;">Borrar</button>
             `;
             tasksList.appendChild(taskCard);
         });
@@ -28,49 +45,77 @@ async function fetchTasks() {
     }
 }
 
-// 2. Función para guardar una nueva tarea (POST)
+// 3. Crear nueva tarea (Punto 2 - POST)
 taskForm.addEventListener('submit', async (e) => {
-    e.preventDefault(); // Evita que la página se recargue
+    e.preventDefault();
 
     const newTask = {
         titulo: document.getElementById('titulo').value,
         descripcion: document.getElementById('descripcion').value,
-        tecnologia: document.getElementById('tecnologia').value,
-        estado: 'pending'
+        tecnologia: document.getElementById('tecnologia').value
     };
 
     try {
-        const response = await fetch('/api/tasks', {
+        const res = await fetch('/api/tasks', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(newTask)
         });
 
-        if (response.ok) {
-            taskForm.reset(); // Limpia el formulario
-            fetchTasks();    // Actualiza la lista automáticamente
+        if (res.ok) {
+            taskForm.reset();
+            fetchTasks(); // Actualización sin recargar la página
         }
     } catch (err) {
         console.error('Error al guardar:', err);
     }
 });
 
-// 3. Función para eliminar una tarea (DELETE)
-async function deleteTask(id) {
-    if (!confirm('¿Estás seguro de eliminar esta tarea?')) return;
-
+// 4. Cambiar estado booleano (Completada/Pendiente - PUT)
+async function toggleStatus(id) {
     try {
-        const response = await fetch(`/api/tasks/${id}`, {
-            method: 'DELETE'
-        });
-
-        if (response.ok) {
-            fetchTasks(); // Refresca la interfaz
-        }
+        await fetch(`/api/tasks/status/${id}`, { method: 'PUT' });
+        fetchTasks(); // Actualización visual del estado
     } catch (err) {
-        console.error('Error al eliminar:', err);
+        console.error('Error al cambiar estado:', err);
     }
 }
 
-// Cargar tareas al iniciar la página
-fetchTasks();
+// 5. Mover a Histórico / Backlog (Punto 3 - DELETE)
+// Se usa el método DELETE para cumplir con los requisitos RA2.d
+async function moveToBacklog(id) {
+    try {
+        const res = await fetch(`/api/tasks/${id}`, { 
+            method: 'DELETE' 
+        });
+
+        if (res.ok) {
+            fetchTasks();   // Desaparece de la lista activa
+            fetchBacklog(); // Aparece en el histórico (Resultado documental)
+        }
+    } catch (err) {
+        console.error('Error al archivar la tarea:', err);
+    }
+}
+
+// 6. Visualizar el Histórico (Backlog)
+async function fetchBacklog() {
+    try {
+        const res = await fetch('/api/backlog');
+        const history = await res.json();
+        
+        if (backlogList) {
+            backlogList.innerHTML = '';
+            history.forEach(task => {
+                backlogList.innerHTML += `
+                    <div class="backlog-item">
+                        <span><strike>${task.titulo}</strike> - <small>${task.tecnologia}</small></span>
+                        <span class="badge">Archivada</span>
+                    </div>
+                `;
+            });
+        }
+    } catch (err) {
+        console.error('Error al cargar histórico:', err);
+    }
+}
