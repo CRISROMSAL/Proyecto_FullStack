@@ -4,8 +4,8 @@
   "description": "",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "sass:watch": "sass --watch estilos/main.scss public/style.css"
+  "start": "node backend/server.js",
+  "sass:watch": "sass --watch frontend/estilos/main.scss frontend/style.css"
   },
   "repository": {
     "type": "git",

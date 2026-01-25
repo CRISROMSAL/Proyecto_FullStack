@@ -1,22 +1,26 @@
 require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
+const path = require('path');
 const Task = require('./models/Task');
 
 const app = express();
 
-// Middleware (RA2.b)
+// Middleware 
 app.use(express.json());
-app.use(express.static('public'));
 
-// 1. Conexión a MongoDB Atlas (RA3.c)
+// 2. CAMBIO IMPORTANTE: Configuración de la carpeta estática
+// Usamos path.join para salir de la carpeta 'backend' (..) y entrar en 'frontend'
+app.use(express.static(path.join(__dirname, '../frontend')));
+
+// 1. Conexión a MongoDB Atlas 
 mongoose.connect(process.env.MONGO_URI)
     .then(() => console.log('✅ Conectado a MongoDB Atlas'))
     .catch(err => console.error('❌ Error de conexión:', err));
 
-// --- RUTAS DE LA API (RA2.b, RA2.d) ---
+// --- RUTAS DE LA API ---
 
-// [Punto 1] GET: Visualizar tareas activas (que no están en el backlog)
+// GET: Visualizar tareas activas (que no están en el backlog)
 app.get('/api/tasks', async (req, res) => {
     try {
         const tasks = await Task.find({ enBacklog: false });
@@ -26,7 +30,7 @@ app.get('/api/tasks', async (req, res) => {
     }
 });
 
-// [Punto 2] POST: Crear nueva tarea (Estado booleano por defecto: false)
+// POST: Crear nueva tarea (Estado booleano por defecto: false)
 app.post('/api/tasks', async (req, res) => {
     try {
         const newTask = new Task(req.body); 
@@ -37,7 +41,7 @@ app.post('/api/tasks', async (req, res) => {
     }
 });
 
-// [Requisito] PUT: Cambiar estado Completada/Pendiente (Booleano)
+// PUT: Cambiar estado Completada/Pendiente (Booleano)
 app.put('/api/tasks/status/:id', async (req, res) => {
     try {
         const task = await Task.findById(req.params.id);
@@ -51,7 +55,7 @@ app.put('/api/tasks/status/:id', async (req, res) => {
     }
 });
 
-// [Punto 3] DELETE: Eliminar de la lista y guardar en histórico (RA2.d)
+// DELETE: Eliminar de la lista y guardar en histórico 
 // Usamos el método DELETE para cumplir con el estándar solicitado
 app.delete('/api/tasks/:id', async (req, res) => {
     try {
@@ -73,7 +77,7 @@ app.get('/api/backlog', async (req, res) => {
     }
 });
 
-// Arrancar servidor (RA2.a)
+// Arrancar servidor 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`🚀 Servidor escuchando en http://localhost:${PORT}`);
