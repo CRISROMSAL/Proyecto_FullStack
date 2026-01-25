@@ -3,7 +3,7 @@ const tasksList = document.getElementById('tasks-list');
 const backlogList = document.getElementById('backlog-list');
 
 /**
- * 1. Inicialización (RA1.e)
+ * 1. Inicialización
  * Carga los datos iniciales al arrancar la aplicación
  */
 document.addEventListener('DOMContentLoaded', () => {
@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /**
- * 2. Visualización de Tareas Activas (Punto 1 / RA1.e)
+ * 2. Visualización de Tareas Activas 
  * Usa fetch() con async/await y manipulación dinámica del DOM
  */
 async function fetchTasks() {
@@ -52,7 +52,7 @@ async function fetchTasks() {
 }
 
 /**
- * 3. Crear Nueva Tarea (Punto 2 / RA1.e)
+ * 3. Crear Nueva Tarea 
  * Gestión de evento submit y feedback visual en el botón
  */
 taskForm.addEventListener('submit', async (e) => {
@@ -76,7 +76,7 @@ taskForm.addEventListener('submit', async (e) => {
 
         if (res.ok) {
             taskForm.reset();
-            // Feedback visual de éxito (RA1.c)
+            // Feedback visual de éxito 
             btnSubmit.innerText = "¡Guardado! ";
             btnSubmit.style.background = "var(--success)";
             
@@ -107,8 +107,8 @@ async function toggleStatus(id) {
 }
 
 /**
- * 5. Mover al Histórico (Punto 3 / DELETE)
- * Cumple con el estándar REST (RA2.d) y actualiza el histórico
+ * 5. Mover al Histórico 
+ * Actualiza el histórico
  */
 async function moveToBacklog(id) {
     try {
@@ -123,7 +123,7 @@ async function moveToBacklog(id) {
 }
 
 /**
- * 6. Cargar Histórico (Resultado Documental)
+ * 6. Cargar Histórico 
  */
 async function fetchBacklog() {
     try {

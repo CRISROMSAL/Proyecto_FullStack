@@ -5,7 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "sass:watch": "sass --watch estilos/main.scss style.css"
+    "sass:watch": "sass --watch estilos/main.scss public/style.css"
   },
   "repository": {
     "type": "git",

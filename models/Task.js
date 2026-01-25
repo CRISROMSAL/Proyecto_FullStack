@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-// Definición del esquema de la tarea (RA3.a)
+// Definición del esquema de la tarea 
 const taskSchema = new mongoose.Schema({
     titulo: { 
         type: String, 
@@ -13,12 +13,12 @@ const taskSchema = new mongoose.Schema({
         type: String, 
         required: true 
     },
-    // REQUISITO: Estado como Booleano (true = Completada / false = Pendiente)
+    // Estado como Booleano (true = Completada / false = Pendiente)
     completada: { 
         type: Boolean, 
         default: false 
     },
-    // REQUISITO: Punto 3 - Control para el histórico (Backlog)
+    // Control para el histórico (Backlog)
     // Cuando es true, la tarea se considera "resultado documental" y desaparece de la lista activa
     enBacklog: { 
         type: Boolean, 
@@ -30,5 +30,5 @@ const taskSchema = new mongoose.Schema({
     }
 });
 
-// Exportamos el modelo (RA3.b)
+// Exportamos el modelo 
 module.exports = mongoose.model('Task', taskSchema);
