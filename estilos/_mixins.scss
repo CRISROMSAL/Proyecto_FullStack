@@ -1,0 +1,16 @@
+// MIXINS (Herramientas reutilizables)
+
+// Centrar elementos con Flexbox
+@mixin flex-centro {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+// Estilo cuando se hace clic en un input
+@mixin input-foco {
+    outline: none;
+    border-color: #3b82f6; 
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}

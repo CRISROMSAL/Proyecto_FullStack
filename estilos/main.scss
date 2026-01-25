@@ -1,0 +1,263 @@
+// 1. IMPORTAR PARTIALS
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// 2. ESTILOS GENERALES
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+body {
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+    background: $fondo-gradiente; 
+    min-height: 100vh;
+    color: $texto-principal;      
+    margin: 0;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 4rem;
+}
+
+// 3. HEADER
+header {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: white;
+    width: 100%;
+    padding: 2.5rem 0;
+    text-align: center;
+    box-shadow: $sombra-media;    
+    margin-bottom: 3rem;
+
+    h1 {
+        margin: 0;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        font-size: 2.2rem;
+    }
+}
+
+// 4. CONTENEDORES
+#form-section, #tasks-container, #backlog-section {
+    background: $tarjeta-fondo;   
+    width: 90%;
+    max-width: 700px;
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: $sombra-media;   
+    margin-bottom: 2rem;
+    border: 1px solid $borde-color; 
+
+    h2 {
+        color: $texto-principal;
+        font-size: 1.5rem;
+        margin-top: 0;
+        margin-bottom: 1.5rem;
+        border-bottom: 2px solid #f1f5f9;
+        padding-bottom: 0.5rem;
+    }
+}
+
+// 5. FORMULARIO
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+
+    input, textarea, select {
+        padding: 0.9rem 1rem;
+        border: 2px solid $borde-color;
+        border-radius: 8px;
+        font-size: 1rem;
+        background-color: #f8fafc;
+        transition: all 0.3s ease;
+        font-family: inherit;
+
+        &:focus {
+            @include input-foco; // Mixin traducido
+        }
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    button[type="submit"] {
+        @include flex-centro; // Mixin traducido
+        background-color: $primario;
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        gap: 0.5rem;
+
+        &:hover {
+            background-color: $primario-oscuro;
+            transform: translateY(-2px);
+            box-shadow: $sombra-media;
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+}
+
+// 6. TARJETAS DE TAREAS
+.task-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid $borde-color;
+    box-shadow: $sombra-chica;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 6px;
+        background-color: $primario;
+        transition: background-color 0.3s ease;
+    }
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: $sombra-grande;
+    }
+
+    .task-info {
+        h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.25rem;
+            color: $texto-principal;
+        }
+        p {
+            color: $texto-secundario;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        small {
+            display: inline-block;
+            background: #eff6ff;
+            color: $primario;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+    }
+
+    &.task-done {
+        background-color: $exito-fondo;
+        opacity: 0.9;
+        &::before { background-color: $exito; }
+        h3 { text-decoration: line-through; color: #15803d; }
+    }
+
+    .actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid $borde-color;
+        padding-top: 1rem;
+        margin-top: 0.5rem;
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            color: $texto-principal;
+            cursor: pointer;
+            user-select: none;
+        }
+        input[type="checkbox"] {
+            accent-color: $exito;
+            width: 1.2rem;
+            height: 1.2rem;
+            cursor: pointer;
+        }
+        .btn-archive {
+            background-color: white;
+            color: $texto-secundario;
+            border: 1px solid #cbd5e1;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            &:hover {
+                background-color: #f1f5f9;
+                color: $peligro;
+                border-color: $peligro;
+            }
+        }
+    }
+}
+
+// 7. HISTÓRICO
+#backlog-section {
+    background: linear-gradient(to bottom, #f8fafc, #f1f5f9);
+    border: 1px solid $borde-color;
+    border-top: 5px solid #94a3b8;
+    opacity: 0.95;
+
+    .subtitle {
+        color: $texto-secundario;
+        font-size: 0.9rem;
+        margin-top: -1rem;
+        margin-bottom: 1.5rem;
+        font-style: italic;
+    }
+
+    .backlog-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.8rem 1rem;
+        background: white;
+        border-radius: 6px;
+        margin-bottom: 0.8rem;
+        color: $texto-secundario;
+        font-size: 0.9rem;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        border-left: 4px solid #cbd5e1;
+        transition: transform 0.2s;
+
+        &:hover {
+            transform: translateX(2px);
+            background: #ffffff;
+            border-left-color: #94a3b8;
+        }
+        .badge {
+            background: $borde-color;
+            color: #475569;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+    }
+}
