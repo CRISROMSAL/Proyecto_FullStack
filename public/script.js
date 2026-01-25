@@ -29,7 +29,7 @@ async function fetchTasks() {
             
             taskCard.innerHTML = `
                 <div class="task-info">
-                    <h3>${task.titulo} ${task.completada ? '✅' : '⏳'}</h3>
+                    <h3>${task.titulo}</h3>
                     <p>${task.descripcion}</p>
                     <small>Tecnología: <strong>${task.tecnologia}</strong></small>
                     <div class="actions">
@@ -77,7 +77,7 @@ taskForm.addEventListener('submit', async (e) => {
         if (res.ok) {
             taskForm.reset();
             // Feedback visual de éxito (RA1.c)
-            btnSubmit.innerText = "¡Guardado! ✅";
+            btnSubmit.innerText = "¡Guardado! ";
             btnSubmit.style.background = "var(--success)";
             
             fetchTasks(); 
@@ -89,7 +89,7 @@ taskForm.addEventListener('submit', async (e) => {
         }
     } catch (err) {
         console.error('Error al guardar:', err);
-        btnSubmit.innerText = "Error ❌";
+        btnSubmit.innerText = "Error ";
         btnSubmit.style.background = "var(--danger)";
     }
 });
